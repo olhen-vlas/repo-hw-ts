@@ -1,0 +1,33 @@
+{
+  "include": [
+    "**/*"
+  ],
+  "exclude": [
+    "eslint.config.mjs",
+    "./build/**/*",
+    "./node_modules/**/*"
+  ],
+  "compileOnSave": false,
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": false,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "importHelpers": true,
+    "lib": ["DOM", "ES2020", "esnext"],
+    "module": "ESNext",
+    "noFallthroughCasesInSwitch": true,
+    "rootDir": "./",
+    "outDir": "./dist/out-tsc",
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "target": "ESNext",
+    "typeRoots": ["node_modules/@types"],
+    "types": ["node"],
+    "noImplicitAny": false,
+    "strict": true,
+    // "noUncheckedIndexedAccess": true  // TS 7.0 may default this
+  }
+}

@@ -1,6 +1,6 @@
 {
   "require": ["tsx/cjs", "dotenv/config"],
   "extension": ["ts"],
-  "spec": "test/integration/**/*.spec.ts",
+  "spec": ["test/integration/**/*.spec.ts", "test/contract/**/*.spec.ts"],
   "timeout": 15000
 }

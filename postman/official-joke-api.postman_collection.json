@@ -1,0 +1,239 @@
+{
+  "info": {
+    "_postman_id": "a3f1c8b0-6e4a-4b8a-9e2a-1f7c2c9d0e10",
+    "name": "Official Joke API",
+    "description": "Tests for https://github.com/15Dkatz/official_joke_api running locally on localhost:3005",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET / - usage hint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Body contains usage hint', () => pm.expect(pm.response.text()).to.include('/random_joke'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /ping - pong",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/ping", "host": ["{{baseUrl}}"], "path": ["ping"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Body equals pong', () => pm.expect(pm.response.text()).to.equal('pong'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /types - list of joke types",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/types", "host": ["{{baseUrl}}"], "path": ["types"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is an array containing programming', () => {",
+              "    const types = pm.response.json();",
+              "    pm.expect(types).to.be.an('array');",
+              "    pm.expect(types).to.include('programming');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /random_joke - single joke shape",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/random_joke", "host": ["{{baseUrl}}"], "path": ["random_joke"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Joke has required fields', () => {",
+              "    const joke = pm.response.json();",
+              "    pm.expect(joke).to.have.all.keys('type', 'setup', 'punchline', 'id');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /jokes/programming/random - filtered by type",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/jokes/programming/random", "host": ["{{baseUrl}}"], "path": ["jokes", "programming", "random"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns exactly one programming joke', () => {",
+              "    const jokes = pm.response.json();",
+              "    pm.expect(jokes).to.be.an('array').with.lengthOf(1);",
+              "    pm.expect(jokes[0].type).to.equal('programming');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /random_ten - ten random jokes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/random_ten", "host": ["{{baseUrl}}"], "path": ["random_ten"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns ten jokes', () => {",
+              "    const jokes = pm.response.json();",
+              "    pm.expect(jokes).to.be.an('array').with.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /jokes/ten - ten jokes (alias)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/jokes/ten", "host": ["{{baseUrl}}"], "path": ["jokes", "ten"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns ten jokes', () => {",
+              "    const jokes = pm.response.json();",
+              "    pm.expect(jokes).to.be.an('array').with.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /jokes/random/5 - custom count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/jokes/random/5", "host": ["{{baseUrl}}"], "path": ["jokes", "random", "5"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns five jokes', () => {",
+              "    const jokes = pm.response.json();",
+              "    pm.expect(jokes).to.be.an('array').with.lengthOf(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /jokes/1 - joke by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/jokes/1", "host": ["{{baseUrl}}"], "path": ["jokes", "1"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns the joke with id 1', () => {",
+              "    const joke = pm.response.json();",
+              "    pm.expect(joke.id).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /jokes/99999 - not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/jokes/99999", "host": ["{{baseUrl}}"], "path": ["jokes", "99999"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404 for missing joke', () => pm.response.to.have.status(404));",
+              "pm.test('Error body has the expected message', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.equal('joke not found');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3005" }
+  ]
+}
